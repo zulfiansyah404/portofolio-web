@@ -1,0 +1,38 @@
+[
+  {
+    "id": "informatics-medal",
+    "title": "Informatics Olympiad",
+    "award": "Silver Medal",
+    "organizer": "Sample National Olympiad Committee",
+    "year": "2021",
+    "level": "National",
+    "description": "Recognized for solving algorithmic challenges in a national student competition. This is sample content; replace it with your actual achievement."
+  },
+  {
+    "id": "programming-finalist",
+    "title": "Collegiate Programming Contest",
+    "award": "Finalist",
+    "organizer": "Sample University Programming Community",
+    "year": "2023",
+    "level": "Regional",
+    "description": "Collaborated in a team to solve time-limited programming problems. This is sample content; replace it with your actual achievement."
+  },
+  {
+    "id": "teaching-recognition",
+    "title": "Olympiad Teaching Excellence",
+    "award": "Outstanding Instructor",
+    "organizer": "Sample Learning Foundation",
+    "year": "2024",
+    "level": "Institutional",
+    "description": "Recognized for mentoring students and developing Informatics Olympiad learning materials. This is sample content; replace it with your actual achievement."
+  },
+  {
+    "id": "innovation-award",
+    "title": "Student Software Innovation Challenge",
+    "award": "First Place",
+    "organizer": "Sample Technology Festival",
+    "year": "2025",
+    "level": "National",
+    "description": "Built a software prototype addressing an everyday learning challenge. This is sample content; replace it with your actual achievement."
+  }
+]

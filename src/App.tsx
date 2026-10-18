@@ -1,6 +1,6 @@
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ArrowDownRight, ArrowUpRight, Check, Copy, Github, Menu, Search, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Check, Copy, Github, Linkedin, Menu, Search, X } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -10,11 +10,12 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
-import heroPortrait from './assets/home-portrait.svg';
+import heroPortrait from './assets/me.jpg';
 import workExperienceData from './data/work-experiences.json';
+import { Achievements } from '@/components/achievements';
 
 const queryClient = new QueryClient();
-const email = 'hello@eliasnovak.dev';
+const email = 'zulfiansyahbayupratama2@gmail.com';
 const experiencePageSize = 4;
 const experienceCategories = [
   { id: 'olympiad-tutor', label: 'Olympiad Tutor' },
@@ -85,7 +86,7 @@ function Home() {
             <a href="#about" onClick={closeMenu} data-testid="link-about">About</a>
             <a href="#education" onClick={closeMenu} data-testid="link-education">Education</a>
             <a href="#experience" onClick={closeMenu} data-testid="link-experience">Experience</a>
-            <a href="#work" onClick={closeMenu} data-testid="link-work">Work</a>
+            <a href="#achievements" onClick={closeMenu} data-testid="link-achievements">Achievements</a>
             <a href="#contact" onClick={closeMenu} data-testid="link-contact">Contact</a>
           </nav>
           <button className="mobile-menu" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle navigation" data-testid="button-toggle-menu">
@@ -98,7 +99,30 @@ function Home() {
         {/* ================================ HERO SECTION ================================*/}
         <section className="hero" aria-labelledby="hero-title">
           <div>
-            <div className="eyebrow">Welcome to My Portofolio</div>
+            <div className="social-links" aria-label="Social profiles">
+              <a
+                className="social-link"
+                href="https://github.com/zulfiansyah404"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+                title="GitHub"
+                data-testid="link-github-hero"
+              >
+                <Github size={18} aria-hidden="true" />
+              </a>
+              <a
+                className="social-link"
+                href="https://www.linkedin.com/in/muhammad-zulfiansyah-bayu-pratama-b18585218"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn profile"
+                title="LinkedIn"
+                data-testid="link-linkedin-hero"
+              >
+                <Linkedin size={18} aria-hidden="true" />
+              </a>
+            </div>
             <h1 id="hero-title">Muhammad Zulfiansyah<br /><em>Bayu Pratama</em></h1>
             <p className="hero-copy">
 
@@ -111,7 +135,6 @@ function Home() {
           </div>
           <figure className="hero-photo">
             <img src={heroPortrait} alt="Gambar Muhammad Zulfiansyah Bayu Pratama" />
-            <figcaption>Fig. 01 — Muhammad Zulfiansyah Bayu Pratama</figcaption>
           </figure>
         </section>
         {/* ================================ END HERO SECTION ================================*/}
@@ -303,36 +326,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="section" id="work" aria-labelledby="work-title">
-          <div className="section-heading">
-            <div><h2 className="section-title" id="work-title">Selected<br /><em>constructions.</em></h2><p className="section-intro">Tools, essays, and experiments for people who enjoy looking one layer deeper.</p></div>
-          </div>
-          <div className="projects-grid">
-            <a className="project-card featured" href="https://github.com" target="_blank" rel="noreferrer" data-testid="card-project-invariant">
-              <div className="project-meta"><span>01 / open source</span><span>2024</span></div>
-              <h3>Invariant<br />Atlas</h3>
-              <p>A visual index of reusable ideas in algorithmic problem solving — from parity arguments to amortized potential.</p>
-              <div className="project-foot"><span className="code-tag">React · WebGL · MathJax</span><span className="round-arrow"><ArrowUpRight size={16} /></span></div>
-            </a>
-            <a className="project-card" href="https://github.com" target="_blank" rel="noreferrer" data-testid="card-project-lattice">
-              <div className="project-meta"><span>02 / research</span><span>2023</span></div><h3>Lattice walks<br />&amp; lazy bounds</h3><p>Notes on counting paths when the obvious recurrence is not enough.</p><div className="project-foot"><span className="code-tag">paper · 18 pages</span><span className="round-arrow"><ArrowUpRight size={16} /></span></div>
-            </a>
-            <a className="project-card" href="https://github.com" target="_blank" rel="noreferrer" data-testid="card-project-judge">
-              <div className="project-meta"><span>03 / tool</span><span>2022</span></div><h3>Local Judge</h3><p>A quieter way to test the ideas before asking the compiler.</p><div className="project-foot"><span className="code-tag">Rust · CLI</span><span className="round-arrow"><ArrowUpRight size={16} /></span></div>
-            </a>
-          </div>
-        </section>
-
-        <section className="section" aria-labelledby="writing-title">
-          <div className="section-heading">
-            <div><h2 className="section-title" id="writing-title">Marginalia<br /><em>made public.</em></h2><p className="section-intro">Longer thoughts, written slowly. Click a title to read the working draft.</p></div>
-          </div>
-          <div className="writing-list">
-            <a className="writing-row" href="#contact" data-testid="link-writing-pigeonhole"><span className="writing-year">Mar 2024</span><span className="writing-title">The pigeonhole principle has better taste than you think</span><span className="writing-kind">essay / 08 min</span><ArrowUpRight className="writing-arrow" size={17} /></a>
-            <a className="writing-row" href="#contact" data-testid="link-writing-dp"><span className="writing-year">Nov 2023</span><span className="writing-title">Dynamic programming as a conversation with the future</span><span className="writing-kind">notes / 12 min</span><ArrowUpRight className="writing-arrow" size={17} /></a>
-            <a className="writing-row" href="#contact" data-testid="link-writing-proof"><span className="writing-year">Jun 2023</span><span className="writing-title">Proofs that survive contact with a time limit</span><span className="writing-kind">essay / 06 min</span><ArrowUpRight className="writing-arrow" size={17} /></a>
-          </div>
-        </section>
+        <Achievements />
 
         <section className="section contact-section" id="contact" aria-labelledby="contact-title">
           <div>
@@ -351,10 +345,8 @@ function Home() {
         </section>
 
         <footer className="footer">
-          <span className="footer-mark">∴ en</span>
-          <span>Typeset with curiosity · Budapest, HU</span>
-          <a className="back-top" href="#top" data-testid="link-back-top">Back to top ↑</a>
-          <a href="https://github.com" aria-label="GitHub profile" data-testid="link-github"><Github size={17} /></a>
+            {/* Buatkan tulisan "© 2024 Muhammad Zulfiansyah Bayu Pratama". Tulisannya sans serif*/}
+            <span >© 2024 Muhammad Zulfiansyah Bayu Pratama | All rights reserved.</span>
         </footer>
       </div>
     </main>
