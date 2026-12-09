@@ -120,7 +120,7 @@
     "period": "Mar. 2025 - Aug. 2025",
     "start-time": "2025-03-01T00:00:00+07:00",
     "location": "Bandung, West Java",
-    "coverImage": null,
+    "coverImage": "markany-ganeshalt-bandung-2025/cover.png",
     "descriptions": [
       "Participated in the creation of a digital certification application using blockchain technology called Ecert24.",
       "Developing an optimal REST API for CRUD needs on user data, documents, etc. using Prism and Express.Js."
