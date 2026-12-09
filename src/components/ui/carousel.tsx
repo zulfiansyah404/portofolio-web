@@ -75,15 +75,16 @@ const Carousel = React.forwardRef<
     }, []);
 
     const scrollPrev = React.useCallback(() => {
-      api?.scrollPrev();
+      api?.scrollPrev(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     }, [api]);
 
     const scrollNext = React.useCallback(() => {
-      api?.scrollNext();
+      api?.scrollNext(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     }, [api]);
 
     const handleKeyDown = React.useCallback(
       (event: React.KeyboardEvent<HTMLDivElement>) => {
+        if (!event.currentTarget.contains(event.target as Node) || (event.target as HTMLElement).closest('input, textarea, select, [contenteditable=true]')) return;
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
           scrollPrev();
@@ -114,6 +115,7 @@ const Carousel = React.forwardRef<
 
       return () => {
         api?.off('select', onSelect);
+        api?.off('reInit', onSelect);
       };
     }, [api, onSelect]);
 
@@ -193,8 +195,8 @@ CarouselItem.displayName = 'CarouselItem';
 
 const CarouselPrevious = React.forwardRef<
   HTMLButtonElement,
-  React.ComponentProps<typeof Button>
->(({ className, variant = 'outline', size = 'icon', ...props }, ref) => {
+  React.ComponentProps<typeof Button> & { placement?: 'overlay' | 'inline' }
+>(({ placement = 'overlay', className, variant = 'outline', size = 'icon', ...props }, ref) => {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
 
   return (
@@ -203,10 +205,10 @@ const CarouselPrevious = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        'absolute  h-8 w-8 rounded-full',
-        orientation === 'horizontal'
-          ? '-left-12 top-1/2 -translate-y-1/2'
-          : '-top-12 left-1/2 -translate-x-1/2 rotate-90',
+        'h-8 w-8 rounded-full',
+        placement === 'inline' ? 'static' : orientation === 'horizontal'
+          ? 'absolute -left-12 top-1/2 -translate-y-1/2'
+          : 'absolute -top-12 left-1/2 -translate-x-1/2 rotate-90',
         className,
       )}
       disabled={!canScrollPrev}
@@ -222,8 +224,8 @@ CarouselPrevious.displayName = 'CarouselPrevious';
 
 const CarouselNext = React.forwardRef<
   HTMLButtonElement,
-  React.ComponentProps<typeof Button>
->(({ className, variant = 'outline', size = 'icon', ...props }, ref) => {
+  React.ComponentProps<typeof Button> & { placement?: 'overlay' | 'inline' }
+>(({ placement = 'overlay', className, variant = 'outline', size = 'icon', ...props }, ref) => {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
 
   return (
@@ -232,10 +234,10 @@ const CarouselNext = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        'absolute h-8 w-8 rounded-full',
-        orientation === 'horizontal'
-          ? '-right-12 top-1/2 -translate-y-1/2'
-          : '-bottom-12 left-1/2 -translate-x-1/2 rotate-90',
+        'h-8 w-8 rounded-full',
+        placement === 'inline' ? 'static' : orientation === 'horizontal'
+          ? 'absolute -right-12 top-1/2 -translate-y-1/2'
+          : 'absolute -bottom-12 left-1/2 -translate-x-1/2 rotate-90',
         className,
       )}
       disabled={!canScrollNext}

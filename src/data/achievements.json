@@ -1,38 +1,92 @@
 [
   {
-    "id": "informatics-medal",
+    "id": "osn",
     "title": "Informatics Olympiad",
-    "award": "Silver Medal",
-    "organizer": "Sample National Olympiad Committee",
-    "year": "2021",
-    "level": "National",
-    "description": "Recognized for solving algorithmic challenges in a national student competition. This is sample content; replace it with your actual achievement."
-  },
-  {
-    "id": "programming-finalist",
-    "title": "Collegiate Programming Contest",
     "award": "Finalist",
-    "organizer": "Sample University Programming Community",
-    "year": "2023",
-    "level": "Regional",
-    "description": "Collaborated in a team to solve time-limited programming problems. This is sample content; replace it with your actual achievement."
+    "organizer": "Olimpiade Sains Nasional (OSN)",
+    "year": "2020",
+    "level": "National",
+    "description": "Represented North Sumatra in the national Informatics Olympiad, competing against top students from across the country.",
+    "image": "achievements/SERTIFIKAT-OSN.png",
+    "imageAlt": "Certificate for Informatics Olympiad",
+    "imageFit": "contain"
   },
   {
     "id": "teaching-recognition",
     "title": "Olympiad Teaching Excellence",
     "award": "Outstanding Instructor",
-    "organizer": "Sample Learning Foundation",
-    "year": "2024",
+    "organizer": "Sekolah Daarut Tauhid Indonesia | WPEN",
+    "year": "2026",
     "level": "Institutional",
-    "description": "Recognized for mentoring students and developing Informatics Olympiad learning materials. This is sample content; replace it with your actual achievement."
+    "description": "Recognized for mentoring students and developing Informatics Olympiad learning materials.",
+    "image": "achievements/wpen-smadt.png",
+    "imageAlt": "Certificate for Olympiad Teaching Excellence",
+    "imageFit": "contain"
   },
   {
-    "id": "innovation-award",
-    "title": "Student Software Innovation Challenge",
-    "award": "First Place",
-    "organizer": "Sample Technology Festival",
-    "year": "2025",
+    "id" : "fusc-2022",
+    "title": "FUSC 2022",
+    "award": "Gold Medal",
+    "organizer": "FKIP UISU",
+    "year": "2022",
+    "level": "Institutional",
+    "description": "Get the Gold Medal (2'nd rank) in the FUSC 2022 competition organized by FKIP UISU.",
+    "image": "achievements/fusc-2022.jpg",
+    "imageAlt": "Certificate for FUSC 2022",
+    "imageFit": "contain"
+  },
+  {
+    "id": "icpytion-2020-finalist",
+    "title": "ICPYTION 2020",
+    "award": "Finalist",
+    "organizer": "School of Computing, Telkom University",
+    "year": "2020",
+    "level": "Not specified",
+    "description": "Recognized as a finalist in ICPYTION 2020 (Information Programming and Security Competition), organized by the School of Computing at Telkom University.",
+    "image": "achievements/icpytion-2020-finalist.jpg",
+    "imageAlt": "Certificate: ICPYTION 2020 — Finalist",
+    "imageFit": "contain"
+  },
+  {
+    "id": "sce-2019-silver-medal",
+    "title": "Science Competition Expo (SCE) 2019",
+    "award": "Silver Medal · 8th Place",
+    "organizer": "Institut Olimpiade Sains dan Tenaga Pendidik Indonesia (IOSTPI)",
+    "year": "2019",
+    "level": "Regional",
+    "description": "Earned a silver medal and placed eighth in the computer olympiad for SMA/MA and SMK students across northern Sumatra, held on 5–6 October 2019 in Medan.",
+    "image": "achievements/sce-2019-silver-medal.jpg",
+    "imageAlt": "Certificate: Science Competition Expo (SCE) 2019 — Silver Medal · 8th Place",
+    "imageFit": "contain",
+    "sourceFile": "Sertifikat M. Zulfiansyah.pdf",
+    "sourcePage": 1
+  },
+  {
+    "id": "bebras-2018",
+    "title": "Bebras Indonesia Computational Thinking Challenge 2018",
+    "award": "Participant · Penegak Category",
+    "organizer": "Bebras Indonesia · Biro Universitas Sumatera Utara",
+    "year": "2018",
     "level": "National",
-    "description": "Built a software prototype addressing an everyday learning challenge. This is sample content; replace it with your actual achievement."
+    "description": "Participated in the Penegak category of the Bebras Indonesia Computational Thinking Challenge, held on 15 November 2018 at Bebras Biro Universitas Sumatera Utara.",
+    "image": "achievements/bebras-2018.jpg",
+    "imageAlt": "Certificate: Bebras Indonesia Computational Thinking Challenge 2018 — Participant · Penegak Category",
+    "imageFit": "contain",
+    "sourceFile": "Sertifikat M. Zulfiansyah.pdf",
+    "sourcePage": 16
+  },
+  {
+    "id": "tebing-tinggi-marching-band-2017",
+    "title": "Tebing Tinggi Open Marching Band Championship 2017",
+    "award": "Participant · Baritone",
+    "organizer": "Pemerintah Kota Tebing Tinggi",
+    "year": "2017",
+    "level": "Regional",
+    "description": "Participated as a baritone player in the 2017 marching band championship for the North Sumatra Governor’s Trophy and the Tebing Tinggi Mayor’s Rolling Trophy.",
+    "image": "achievements/tebing-tinggi-marching-band-2017.jpg",
+    "imageAlt": "Certificate: Tebing Tinggi Open Marching Band Championship 2017 — Participant · Baritone",
+    "imageFit": "contain",
+    "sourceFile": "Sertifikat M. Zulfiansyah.pdf",
+    "sourcePage": 14
   }
 ]

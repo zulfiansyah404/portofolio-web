@@ -173,14 +173,87 @@
     "category": "olympiad-tutor",
     "organization": "SMAN 3 Bandung (by Next Level Study)",
     "role": "Informatics Olympiad Tutor (OSK)",
-    "period": "Feb. 2025",
-    "start-time": "2025-02-01T00:00:00+07:00",
+    "period": "Mar. 2025",
+    "start-time": "2025-03-01T00:00:00+07:00",
     "location": "Bandung, West Java",
     "coverImage": "sman-3-bandung-osk2025/cover.png",
     "descriptions": [
       "Mentored participants for the City-level Informatics Olympiad (OSK).",
       "Provided guidance on problem-solving strategies and advanced programming concepts.",
       "Two participants from this batch advanced to the provincial level of the Informatics Olympiad."
+    ]
+  },
+  {
+    "id": "sman-38-jakarta-osk-osp2026",
+    "category": "olympiad-tutor",
+    "organization": "SMAN 38 Jakarta (by Science Go)",
+    "role": "Informatics Olympiad Tutor (OSK & OSP)",
+    "period": "Feb. 2026",
+    "start-time": "2026-02-01T00:00:00+07:00",
+    "location": "Jakarta, Indonesia",
+    "coverImage": "sman-38-jakarta-osk-osp2026/cover.png",
+    "descriptions": [
+      "Mentored participants for the City-level Informatics Olympiad (OSK).",
+      "Provided guidance on problem-solving strategies and advanced programming concepts.",
+      "One participant successfully advanced to the Provincial level (OSP)."
+    ]
+  },
+  {
+    "id": "sma-alazhar1-jakarta-osa-2026",
+    "category": "olympiad-tutor",
+    "organization": "SMA Al-Azhar 1 Jakarta",
+    "role": "Informatics Olympiad Tutor (OSA)",
+    "period": "Jan. 2026",
+    "start-time": "2026-01-01T00:00:00+07:00",
+    "location": "Jakarta, Indonesia",
+    "coverImage": "sma-alazhar1-jakarta-osa-2026/cover.png",
+    "descriptions": [
+      "Mentored participants for the Olimpiade Sains AL-Azhar (OSA).",
+      "Two Participants successfully advanced to the final round."
+    ]
+  },
+  {
+    "id": "sma-pribadi-bandung-osk2025",
+    "category": "olympiad-tutor",
+    "organization": "SMA Pribadi Bandung",
+    "role": "Informatics Olympiad Tutor (OSK)",
+    "period": "Mar. 2025",
+    "start-time": "2025-03-01T00:00:00+07:00",
+    "location": "Bandung, West Java",
+    "coverImage": "sma-pribadi-bandung-osk2025/cover.png",
+    "descriptions": [
+      "Mentored participants for the City-level Informatics Olympiad (OSK).",
+      "Provided guidance on problem-solving strategies and advanced programming concepts.",
+      "One participant from this batch advanced to the provincial level of the Informatics Olympiad."
+    ]
+  },
+  {
+    "id": "edusains-tutor-online-2026",
+    "category": "olympiad-tutor",
+    "organization": "Edusains",
+    "role": "Informatics Olympiad Tutor (Online)",
+    "period": "Jan. 2026",
+    "start-time": "2026-01-01T00:00:00+07:00",
+    "location": "Online",
+    "coverImage": "edusains-tutor-online-2026/cover.png",
+    "descriptions": [
+      "Mentored participants for the City-level Informatics Olympiad (OSK) through online sessions.",
+      "Provided guidance on problem-solving strategies and advanced programming concepts."
+    ]
+  },
+  {
+    "id": "online-haro-education-2026",
+    "category": "olympiad-tutor",
+    "organization": "Haro Education",
+    "role": "Informatics Olympiad Tutor (Online)",
+    "period": "Jan. 2026",
+    "start-time": "2026-01-01T00:00:00+07:00",
+    "location": "Online",
+    "coverImage": "online-haro-education-2026/cover.png",
+    "descriptions": [
+      "Mentored participants for the City-level Informatics Olympiad (OSK) through online sessions.",
+      "Provided guidance on problem-solving strategies and advanced programming concepts.",
+      "More than 3 participants from this batch advanced to the provincial level of the Informatics Olympiad and one of them won a medal at the National level."
     ]
   }
 ]

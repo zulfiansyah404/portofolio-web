@@ -1,22 +1,26 @@
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ArrowDownRight, ArrowUpRight, Check, Copy, Github, Linkedin, Menu, Search, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Check, Copy, Github, Linkedin, Menu, Search } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { ExperienceCarousel } from '@/components/experience-carousel';
 import { Input } from '@/components/ui/input';
-import { Toaster } from '@/components/ui/toaster';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Toaster } from '@/components/ui/sonner';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
-import heroPortrait from './assets/me.jpg';
+import { HeroPortrait } from '@/components/hero-portrait';
+import logo from '@/assets/logo.png';
 import workExperienceData from './data/work-experiences.json';
 import { Achievements } from '@/components/achievements';
 
 const queryClient = new QueryClient();
 const email = 'zulfiansyahbayupratama2@gmail.com';
-const experiencePageSize = 4;
 const experienceCategories = [
   { id: 'olympiad-tutor', label: 'Olympiad Tutor' },
   { id: 'software-engineer', label: 'Software Engineer' },
@@ -30,15 +34,16 @@ function Home() {
   const [activeExperienceCategory, setActiveExperienceCategory] =
     useState<ExperienceCategory>('olympiad-tutor');
   const [experienceSearch, setExperienceSearch] = useState('');
-  const [experiencePage, setExperiencePage] = useState(1);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
+      toast.success('Email address copied');
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+      toast.error('Could not copy email. Please copy the address manually.');
     }
   };
 
@@ -66,21 +71,14 @@ function Home() {
       (first, second) =>
         Date.parse(second['start-time']) - Date.parse(first['start-time']),
     );
-  const experiencePageCount = Math.max(
-    1,
-    Math.ceil(sortedExperiences.length / experiencePageSize),
-  );
-  const visibleExperiences = sortedExperiences.slice(
-    (experiencePage - 1) * experiencePageSize,
-    experiencePage * experiencePageSize,
-  );
+
 
   return (
     <main className="portfolio-page" id="top">
-      <header className={`topbar ${menuOpen ? 'nav-open' : ''}`}>
+      <header className="topbar">
         <div className="page-shell" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           <a className="wordmark" href="#top" onClick={closeMenu} data-testid="link-home">
-            <span className="wordmark-name">Muhammad Zulfiansyah Bayu Pratama</span>
+            <img className="wordmark-logo" src={logo} alt="" width={36} height={44} />
           </a>
           <nav className="nav-links" aria-label="Primary navigation">
             <a href="#about" onClick={closeMenu} data-testid="link-about">About</a>
@@ -89,9 +87,21 @@ function Home() {
             <a href="#achievements" onClick={closeMenu} data-testid="link-achievements">Achievements</a>
             <a href="#contact" onClick={closeMenu} data-testid="link-contact">Contact</a>
           </nav>
-          <button className="mobile-menu" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle navigation" data-testid="button-toggle-menu">
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="mobile-menu" aria-label="Open navigation" data-testid="button-toggle-menu"><Menu size={21} /></Button>
+            </SheetTrigger>
+            <SheetContent className="mobile-nav-sheet" side="right">
+              <SheetTitle className="mobile-nav-title">Explore</SheetTitle>
+              <SheetDescription>Education, experience, and milestones.</SheetDescription>
+              <nav className="mobile-sheet-links" aria-label="Mobile navigation">
+                <a href="#education" onClick={closeMenu}>Education</a>
+                <a href="#experience" onClick={closeMenu}>Experience</a>
+                <a href="#achievements" onClick={closeMenu}>Achievements</a>
+                <a href="#contact" onClick={closeMenu}>Contact</a>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
 
@@ -109,7 +119,7 @@ function Home() {
                 title="GitHub"
                 data-testid="link-github-hero"
               >
-                <Github size={18} aria-hidden="true" />
+                <Github size={18} strokeWidth={1.5} aria-hidden="true" />
               </a>
               <a
                 className="social-link"
@@ -120,7 +130,7 @@ function Home() {
                 title="LinkedIn"
                 data-testid="link-linkedin-hero"
               >
-                <Linkedin size={18} aria-hidden="true" />
+                <Linkedin size={18} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
             <h1 id="hero-title">Muhammad Zulfiansyah<br /><em>Bayu Pratama</em></h1>
@@ -133,9 +143,7 @@ function Home() {
               <a href="#contact" className="text-link" data-testid="link-start-conversation">Start a conversation <ArrowUpRight size={14} /></a>
             </div>
           </div>
-          <figure className="hero-photo">
-            <img src={heroPortrait} alt="Gambar Muhammad Zulfiansyah Bayu Pratama" />
-          </figure>
+          <HeroPortrait />
         </section>
         {/* ================================ END HERO SECTION ================================*/}
 
@@ -208,122 +216,42 @@ function Home() {
               <p className="section-intro">Two complementary paths: software engineering and teaching Informatics Olympiad students.</p>
             </div>
           </div>
-          <div className="experience-controls">
-            <label className="experience-search">
-              <Search size={16} aria-hidden="true" />
-              <Input
-                type="search"
-                className="experience-search-input"
-                value={experienceSearch}
-                onChange={(event) => {
-                  setExperienceSearch(event.target.value);
-                  setExperiencePage(1);
-                }}
-                placeholder="Search"
-                aria-label="Search work experiences"
-                data-testid="input-experience-search"
-              />
-            </label>
-            <ToggleGroup
-              type="single"
-              value={activeExperienceCategory}
-              variant="outline"
-              aria-label="Filter experiences by category"
-              className="experience-filters"
-              onValueChange={(value) => {
-                const category = experienceCategories.find(
-                  (item) => item.id === value,
-                );
-                if (!category) return;
-                setActiveExperienceCategory(category.id);
-                setExperiencePage(1);
-              }}
-            >
-              {experienceCategories.map((category) => (
-                <ToggleGroupItem
-                  key={category.id}
-                  value={category.id}
-                  className="experience-filter"
-                  data-testid={`button-category-${category.id}`}
-                >
-                  {category.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
-          {visibleExperiences.length > 0 ? (
-            <div className="experience-cards">
-              {visibleExperiences.map((experience) => (
-                <Card
-                  className="experience-card"
-                  key={experience.id}
-                  role="article"
-                  data-testid={`card-experience-${experience.id}`}
-                >
-                  <div className="experience-cover">
-                    {experience.coverImage ? (
-                      <img src={experience.coverImage} alt={`${experience.organization} cover`} />
-                    ) : (
-                      <span>IMAGE COVER</span>
-                    )}
-                  </div>
-                  <CardContent className="experience-card-content">
-                    <h3>{experience.organization}</h3>
-                    <p className="experience-card-role">
-                      {experience.role} ({experience.period})
-                    </p>
-                    <details className="experience-details">
-                      <summary>→ Detail</summary>
-                      <div className="experience-detail-content">
-                        <p>{experience.location} · {experience.period}</p>
-                        <ul>
-                          {experience.descriptions.map((description, index) => (
-                            <li key={`${experience.id}-description-${index}`}>{description}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </details>
-                  </CardContent>
-                </Card>
-              ))}
+          <Tabs value={activeExperienceCategory} onValueChange={(value) => {
+            const category = experienceCategories.find((item) => item.id === value);
+            if (category) setActiveExperienceCategory(category.id);
+          }}>
+            <div className="experience-controls">
+              <label className="experience-search">
+                <Search size={16} aria-hidden="true" />
+                <Input
+                  type="search"
+                  className="experience-search-input"
+                  value={experienceSearch}
+                  onChange={(event) => setExperienceSearch(event.target.value)}
+                  placeholder="Search"
+                  aria-label="Search work experiences"
+                  data-testid="input-experience-search"
+                />
+              </label>
+              <TabsList aria-label="Experience category" className="experience-filters">
+                {experienceCategories.map((category) => (
+                  <TabsTrigger key={category.id} value={category.id} className="experience-filter"
+                    data-testid={`button-category-${category.id}`}>
+                    {category.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
             </div>
-          ) : (
-            <p className="experience-empty" role="status" data-testid="text-no-experiences">
-              No experiences found.
-            </p>
-          )}
-          <div className="experience-pagination" aria-label="Experience pages">
-            <Button
-              variant="outline"
-              className="experience-page-control"
-              onClick={() => setExperiencePage((page) => Math.max(1, page - 1))}
-              disabled={experiencePage === 1}
-              data-testid="button-experience-previous"
-            >
-              Prev
-            </Button>
-            {Array.from({ length: experiencePageCount }, (_, index) => index + 1).map((page) => (
-              <Button
-                variant="outline"
-                key={page}
-                className={`experience-page-number ${experiencePage === page ? 'active' : ''}`}
-                aria-current={experiencePage === page ? 'page' : undefined}
-                onClick={() => setExperiencePage(page)}
-                data-testid={`button-experience-page-${page}`}
-              >
-                {page}
-              </Button>
+            {experienceCategories.map((category) => (
+              <TabsContent key={category.id} value={category.id}>
+                {sortedExperiences.length > 0 ? (
+                  <ExperienceCarousel key={`${activeExperienceCategory}-${normalizedExperienceSearch}`} experiences={sortedExperiences} />
+                ) : (
+                  <p className="experience-empty" role="status" data-testid="text-no-experiences">No experiences found.</p>
+                )}
+              </TabsContent>
             ))}
-            <Button
-              variant="outline"
-              className="experience-page-control"
-              onClick={() => setExperiencePage((page) => Math.min(experiencePageCount, page + 1))}
-              disabled={experiencePage === experiencePageCount}
-              data-testid="button-experience-next"
-            >
-              Next
-            </Button>
-          </div>
+          </Tabs>
         </section>
 
         <Achievements />
@@ -333,13 +261,13 @@ function Home() {
             <div className="section-heading"><h2 className="section-title" id="contact-title">Let’s find<br /><em>the next idea.</em></h2></div>
             <a href={`mailto:${email}`} className="contact-email" data-testid="link-email">{email}</a>
             <p className="contact-note">Have a problem worth worrying at, a paper to discuss, or a team that needs one more careful pair of eyes? I would like to hear about it.</p>
-            <button type="button" className="text-link" onClick={copyEmail} data-testid="button-copy-email">{copied ? <><Check size={14} /> copied to clipboard</> : <><Copy size={14} /> copy email address</>}</button>
+            <Button variant="ghost" type="button" className="text-link copy-email-button" onClick={copyEmail} data-testid="button-copy-email">{copied ? <><Check size={14} /> copied to clipboard</> : <><Copy size={14} /> copy email address</>}</Button>
           </div>
           <form className="contact-form" onSubmit={submitContact} data-testid="form-contact">
-            <label className="field"><span>Your name</span><input required name="name" placeholder="Ada, perhaps" data-testid="input-name" /></label>
-            <label className="field"><span>Your email</span><input required type="email" name="email" placeholder="you@somewhere.org" data-testid="input-email" /></label>
-            <label className="field"><span>A note</span><textarea required name="message" placeholder="Tell me what is on your mind." data-testid="input-message" /></label>
-            <button className="primary-button" type="submit" data-testid="button-send-message">Send the note <ArrowUpRight size={15} /></button>
+            <div className="field"><Label htmlFor="contact-name">Your name</Label><Input id="contact-name" autoComplete="name" required name="name" placeholder="Ada, perhaps" data-testid="input-name" /></div>
+            <div className="field"><Label htmlFor="contact-email">Your email</Label><Input id="contact-email" autoComplete="email" required type="email" name="email" placeholder="you@somewhere.org" data-testid="input-email" /></div>
+            <div className="field"><Label htmlFor="contact-message">A note</Label><Textarea id="contact-message" required name="message" placeholder="Tell me what is on your mind." data-testid="input-message" /></div>
+            <Button className="primary-button" type="submit" data-testid="button-send-message">Send the note <ArrowUpRight size={15} /></Button>
             {sent && <div className="form-status" role="status" data-testid="status-message">Draft prepared — please send via email to complete the conversation.</div>}
           </form>
         </section>
@@ -376,7 +304,7 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
           <Router />
         </WouterRouter>
-        <Toaster />
+        <Toaster theme="light" />
       </TooltipProvider>
     </QueryClientProvider>
   );
