@@ -127,6 +127,35 @@
     ]
   },
   {
+    "id" : "wahana-pendidikan-website-2026",
+    "category": "software-engineer",
+    "organization": "Wahana Pendidikan Indonesia ",
+    "role": "Fullstack Developer (Freelance)",
+    "period": "Nov. 2026",
+    "start-time": "2026-11-01T00:00:00+07:00",
+    "location": "Bandung, West Java",
+    "coverImage": "wahana-pendidikan-website-2026/cover.png",
+    "descriptions": [
+      "Assisted in the development of a website for Wahana Pendidikan Indonesia, an educational organization.",
+      "Implemented features for course management and student interaction using modern web technologies."
+    ]
+  },
+  {
+    "id" : "evoting-ika-smauctaf-2026",
+    "category": "software-engineer",
+    "organization": "E-Voting IKA SMA UCTAF",
+    "role": "Fullstack Developer (Volunteer)",
+    "period": "Nov. 2026 - Dec. 2026",
+    "start-time": "2026-11-01T00:00:00+07:00",
+    "location": "Online",
+    "coverImage": "evoting-ika-smauctaf-2026/cover.png",
+    "descriptions": [
+      "Developed a web application for conducting online voting for the alumni association of SMA UCTAF.",
+      "Implemented secure authentication and real-time vote counting features using modern web technologies.",
+      "Implement memory optimization techniques to ensure the application can handle a large number of concurrent users during peak voting times."
+    ]
+  },
+  {
     "id": "pos-seadoosafarisamosir",
     "category": "software-engineer",
     "organization": "Seadoo Safari Samosir",
